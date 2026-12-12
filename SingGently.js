@@ -11,6 +11,17 @@ const voice = (sections, shift = 0) =>
     .scale(KEY)
     .sound(SOUND);
 
+const metronome = (beats) => {
+  const count = Math.max(1, beats);
+  const firstBeat = seq(1, ...Array(count - 1).fill(0));
+  const otherBeats = seq(0, ...Array(count - 1).fill(1));
+
+  return stack(
+    s("sine").fast(count).mask(otherBeats).note("e5").decay(0.01).sustain(0),
+    s("sine").fast(count).mask(firstBeat).note("d6").decay(0.01).sustain(0)
+  ).gain(0.8);
+};
+
 const sopran = voice([
   "<[- 0 0] [0@2 0] [0 0 -] [0 0 -]>",
   "<[- 0 0] [0@2 0] [0@3] [- 1@2]>",
@@ -35,13 +46,8 @@ const bas = voice([
   "<[12@2 12] [[11 11] - 11] [10@2 12] [- 12 9]>",
 ], -OCTAVE);
 
-const metronome3 = stack(
-  s("sine*3").mask("0 1 1").note("e5").decay(0.01).sustain(0),
-  s("sine*1").note("d6").decay(0.01).sustain(0)
-).gain(0.8)
-
 stack(
-  metronome3,
+  metronome(3),
   sopran,
   alt,
   tenor,
