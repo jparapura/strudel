@@ -35,7 +35,13 @@ const bas = voice([
   "<[12@2 12] [[11 11] - 11] [10@2 12] [- 12 9]>",
 ], -OCTAVE);
 
+const metronome3 = stack(
+  s("sine*3").mask("0 1 1").note("e5").decay(0.01).sustain(0),
+  s("sine*1").note("d6").decay(0.01).sustain(0)
+).gain(0.8)
+
 stack(
+  metronome3,
   sopran,
   alt,
   tenor,
