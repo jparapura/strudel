@@ -22,13 +22,13 @@ const metronome = (beats) => {
   ).gain(0.8);
 };
 
-const sopran = voice([
+const soprano = voice([
   "<[- 0 0] [0@2 0] [0 0 -] [0 0 -]>",
   "<[- 0 0] [0@2 0] [0@3] [- 1@2]>",
   "<[- 2 2] [[2 4] - 4] [4 3 [- 3]] [[3 2] - 1]>",
 ], OCTAVE);
 
-const alt = voice([
+const alto = voice([
   "<[- 0 0] [-1@2 -3] [-1 -2 -] [-3 -4 -]>",
   "<[- 0 0] [-1@2 -3] [-2 -1@2] [-@3]>",
   "<[- 1 0] [[-3 0] - -1] [0@3] [- 0 -1]>",
@@ -40,7 +40,7 @@ const tenor = voice([
   "<[- 4 4] [[2 2] - [- 2]] [3@2 5] [4 4 1]>",
 ]);
 
-const bas = voice([
+const bass = voice([
   null,
   null,
   "<[12@2 12] [[11 11] - 11] [10@2 12] [- 12 9]>",
@@ -48,10 +48,10 @@ const bas = voice([
 
 stack(
   metronome(3),
-  sopran,
-  alt,
+  soprano,
+  alto,
   tenor,
-  bas
+  bass
 )
 
 // const test = voice([
