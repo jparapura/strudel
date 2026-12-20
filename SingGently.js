@@ -156,7 +156,7 @@ const soprano_51 = voice([
   "<[2@3] [4 3 -2] [-3 0@2] [-1@3]>",
   "<[-2@3] [0 0 0] [0@3] [-@3]>",
 ], 3, OCTAVE, 4);
-
+ 
 const alto_51 = voice([
   "<[-2 -1 0] [1 2 [2 0]] [1 0 -3] [-1@3]>",
   "<[-2 0 -1] [-2@3] [1 0 -3] [-1@3]>",
@@ -186,7 +186,7 @@ const stack_51 = stack(
   bass_51,
 )
 
-arrange([36, stack_5], [4, stack_17], [6, stack_18], [4, stack_20], [12, stack_21], [48, stack_51])
+arrange([33.75, stack_5], [3.75, stack_17], [5.625, stack_18], [3.75, stack_20], [11.25, stack_21], [45, stack_51])
 
 // stack(
 //   arrange([1, s2])
@@ -197,5 +197,6 @@ arrange([36, stack_5], [4, stack_17], [6, stack_18], [4, stack_20], [12, stack_2
 //   "<[3 0 3 1]>"
 // ], 4);
 // stack(test);
+
 
 
