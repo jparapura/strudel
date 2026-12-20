@@ -23,34 +23,41 @@ const metronome = (beats) => {
 const soprano_5 = voice([
   "<[- 0 0] [0@2 0] [0 0 -] [0 0 -]>",
   "<[- 0 0] [0@2 0] [0@3] [- 1@2]>",
-  "<[- 2 2] [[2 4] - 4] [4 3 [- 3]] [[3 2] - 1]>",
 ], 3, OCTAVE);
 
 const alto_5 = voice([
   "<[- 0 0] [-1@2 -3] [-1 -2 -] [-3 -4 -]>",
   "<[- 0 0] [-1@2 -3] [-2 -1@2] [-@3]>",
-  "<[- 1 0] [[-3 0] - -1] [0@3] [- 0 -1]>",
 ], 3, OCTAVE);
-
-const tenor_5 = voice([
-  null,
-  null,
-  "<[- 4 4] [[2 2] - [- 2]] [3@2 5] [4 4 1]>",
-], 3);
-
-const bass_5 = voice([
-  null,
-  null,
-  "<[0@2 0] [[-1 -1] - [- -1]] [-2@2 0] [- 0 -3]>",
-], 3, -OCTAVE);
-
 
 const stack_5 = stack(
   metronome(3),
   soprano_5,
   alto_5,
-  tenor_5,
-  bass_5
+)
+
+const soprano_13 = voice([
+  "<[- 2 2] [[2 4] - 4] [4 3 [- 3]] [[3 2] - 1]>",
+], 3, OCTAVE);
+
+const alto_13 = voice([
+  "<[- 1 0] [[-3 0] - -1] [0@3] [- 0 -1]>",
+], 3, OCTAVE);
+
+const tenor_13 = voice([
+  "<[- 4 4] [[2 2] - [- 2]] [3@2 5] [4 4 1]>",
+], 3);
+
+const bass_13 = voice([
+  "<[0@2 0] [[-1 -1] - [- -1]] [-2@2 0] [- 0 -3]>",
+], 3, -OCTAVE);
+
+const stack_13 = stack(
+  metronome(3),
+  soprano_13,
+  alto_13,
+  tenor_13,
+  bass_13
 )
 
 const soprano_17 = voice([
@@ -186,7 +193,7 @@ const stack_51 = stack(
   bass_51,
 )
 
-arrange([33.75, stack_5], [3.75, stack_17], [5.625, stack_18], [3.75, stack_20], [11.25, stack_21], [45, stack_51])
+arrange([22.5, stack_5], [11.25, stack_13], [3.75, stack_17], [5.625, stack_18], [3.75, stack_20], [11.25, stack_21], [45, stack_51])
 
 // stack(
 //   arrange([1, s2])
