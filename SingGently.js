@@ -193,7 +193,7 @@ const stack_51 = stack(
   bass_51,
 )
 
-arrange([22.5, stack_5], [11.25, stack_13], [3.75, stack_17], [5.625, stack_18], [3.75, stack_20], [11.25, stack_21], [45, stack_51])
+arrange([11.25, stack_5], [5.625, stack_13], [1.875, stack_17], [2.8125, stack_18], [1.875, stack_20], [5.625, stack_21], [22.5, stack_51])
 
 // stack(
 //   arrange([1, s2])
