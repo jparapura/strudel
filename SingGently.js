@@ -3,7 +3,7 @@ const KEY = "G:major";
 const SOUND = "piano";
 const BPM = 64;
 
-const voice = (sections, signature, shift = 0, count = 4) =>
+const voice = (sections, signature, count, shift) =>
   n(arrange(...sections.map((p) => [count, p ?? silence])).add(shift))
     .cpm(BPM / signature)
     .scale(KEY)
@@ -20,15 +20,20 @@ const metronome = (beats) => {
   ).gain(0.8).cpm(BPM / beats);
 };
 
-const soprano_5 = voice([
+const soprano = (sections, signature, count = 4) => voice(sections, signature, count, OCTAVE);
+const alto = (sections, signature, count = 4) => voice(sections, signature, count, OCTAVE);
+const tenor = (sections, signature, count = 4) => voice(sections, signature, count, 0);
+const bass = (sections, signature, count = 4) => voice(sections, signature, count, -OCTAVE);
+
+const soprano_5 = soprano([
   "<[- 0 0] [0@2 0] [0 0 -] [0 0 -]>",
   "<[- 0 0] [0@2 0] [0@3] [- 1@2]>",
-], 3, OCTAVE);
+], 3);
 
-const alto_5 = voice([
+const alto_5 = alto([
   "<[- 0 0] [-1@2 -3] [-1 -2 -] [-3 -4 -]>",
   "<[- 0 0] [-1@2 -3] [-2 -1@2] [-@3]>",
-], 3, OCTAVE);
+], 3);
 
 const stack_5 = stack(
   metronome(3),
@@ -36,21 +41,21 @@ const stack_5 = stack(
   alto_5,
 )
 
-const soprano_13 = voice([
+const soprano_13 = soprano([
   "<[- 2 2] [[2 4] - 4] [4 3 [- 3]] [[3 2] - 1]>",
-], 3, OCTAVE);
+], 3);
 
-const alto_13 = voice([
+const alto_13 = alto([
   "<[- 1 0] [[-3 0] - -1] [0@3] [- 0 -1]>",
-], 3, OCTAVE);
+], 3);
 
-const tenor_13 = voice([
+const tenor_13 = tenor([
   "<[- 4 4] [[2 2] - [- 2]] [3@2 5] [4 4 1]>",
 ], 3);
 
-const bass_13 = voice([
+const bass_13 = bass([
   "<[0@2 0] [[-1 -1] - [- -1]] [-2@2 0] [- 0 -3]>",
-], 3, -OCTAVE);
+], 3);
 
 const stack_13 = stack(
   metronome(3),
@@ -60,21 +65,21 @@ const stack_13 = stack(
   bass_13
 )
 
-const soprano_17 = voice([
+const soprano_17 = soprano([
   "<[[0 [- 3]] 2 0 1]>"
-], 4, OCTAVE, 1);
+], 4, 1);
 
-const alto_17 = voice([
+const alto_17 = alto([
   "<[-2 [- -2] -3 -1]>"
-], 4, OCTAVE, 1);
+], 4, 1);
 
-const tenor_17 = voice([
+const tenor_17 = tenor([
   "<[2 0 2 1]>"
 ], 4, 0, 1);
 
-const bass_17 = voice([
+const bass_17 = bass([
   "<[-2 -4 -3 -3]>"
-], 4, -OCTAVE, 1);
+], 4, 1);
 
 const stack_17 = stack(
   metronome(4),
@@ -82,23 +87,23 @@ const stack_17 = stack(
   alto_17,
   tenor_17,
   bass_17,
-).take(1) // TODO
+)
 
-const soprano_18 = voice([
+const soprano_18 = soprano([
   "<[[0 [- 3]] 2 0] [1@3]>"
-], 3, OCTAVE, 2);
+], 3, 2);
 
-const alto_18 = voice([
+const alto_18 = alto([
   "<[-2 [- -2] -3] [-2 -1@2]>"
-], 3, OCTAVE, 2);
+], 3, 2);
 
-const tenor_18 = voice([
+const tenor_18 = tenor([
   "<[2 0 2] [1@2]>"
-], 3, 0, 2);
+], 3, 2);
 
-const bass_18 = voice([
+const bass_18 = bass([
   "<[-2 -4 0] [-3@2]>"
-], 3, -OCTAVE, 2);
+], 3, 2);
 
 const stack_18 = stack(
   metronome(3),
@@ -108,21 +113,21 @@ const stack_18 = stack(
   bass_18,
 )
 
-const soprano_20 = voice([
+const soprano_20 = soprano([
   "<[0 1@2 -]>"
-], 4, OCTAVE, 1);
+], 4, 1);
 
-const alto_20 = voice([
+const alto_20 = alto([
   "<[-1@3 -]>"
-], 4, OCTAVE, 1);
+], 4, 1);
 
-const tenor_20 = voice([
+const tenor_20 = tenor([
   "<[2 1@2 -]>"
-], 4, 0, 1);
+], 4, 1);
 
-const bass_20 = voice([
+const bass_20 = bass([
   "<[-3@3 -]>"
-], 4, -OCTAVE, 1);
+], 4, 1);
 
 const stack_20 = stack(
   metronome(4),
@@ -133,21 +138,21 @@ const stack_20 = stack(
 )
 
 
-const soprano_21 = voice([
+const soprano_21 = soprano([
   "<[0@2 -] [[1 2] - -] [-2 -3 -] [-4 -5 -]>"
-], 3, OCTAVE, 4);
+], 3, 4);
 
-const alto_21 = voice([
+const alto_21 = alto([
   "<[0@2 -] [[1 2] - -] [-2 -3 -] [-4 -5 -]>"
-], 3, OCTAVE, 4);
+], 3, 4);
 
-const tenor_21 = voice([
+const tenor_21 = tenor([
   "<[- - - ] [- - -] [- - 0] [- 0 -]>"
-], 3, 0, 4);
+], 3, 4);
 
-const bass_21 = voice([
+const bass_21 = bass([
   "<[- - - ] [- - -] [- - -] [-4 -4 -]>"
-], 3, -OCTAVE, 4);
+], 3, 4);
 
 const stack_21 = stack(
   metronome(3),
@@ -157,33 +162,33 @@ const stack_21 = stack(
   bass_21,
 )
 
-const soprano_51 = voice([
+const soprano_51 = soprano([
   "<[-2 -1 0] [1 2 3] [4@3] [-@3]>",
   "<[- 0@2] [- - 0] [4@3] [- 6 7]>",
   "<[2@3] [4 3 -2] [-3 0@2] [-1@3]>",
   "<[-2@3] [0 0 0] [0@3] [-@3]>",
-], 3, OCTAVE, 4);
+], 3, 4);
  
-const alto_51 = voice([
+const alto_51 = alto([
   "<[-2 -1 0] [1 2 [2 0]] [1 0 -3] [-1@3]>",
   "<[-2 0 -1] [-2@3] [1 0 -3] [-1@3]>",
   "<[0@3] [- - -4] [-5@3] [-3@2 -5]>",
   "<[- -4 -3] [-2 -1 -1] [0@3] [-@3]>",
-], 3, OCTAVE, 4);
+], 3, 4);
 
-const tenor_51 = voice([
+const tenor_51 = tenor([
   "<[- - 0] [3@2 [4 3]] [2@3] [- 5 4]>",
   "<[0 2@2] [0 4 3] [2@3] [- 4 2]>",
   "<[6 5 2] [3@2 0] [1 0 -3] [-1@3]>",
   "<[-2 0@2] [0 0 0] [0@3] [-@3]>",
-], 3, 0, 4);
+], 3, 4);
 
-const bass_51 = voice([
+const bass_51 = bass([
   "<[0@3] [- -2@2] [-3@3] [-1@3]>",
   "<[-2@3] [0@3] [-3@3] [-1@3]>",
   "<[2@3] [-2@2 -4] [-3@2 -3] [-1 -2 -3]>",
   "<[-2 0 -1] [-2 -3 -4] [-7@3] [-@3]>",
-], 3, -OCTAVE, 4);
+], 3, 4);
 
 const stack_51 = stack(
   metronome(3),
@@ -194,16 +199,4 @@ const stack_51 = stack(
 )
 
 arrange([11.25, stack_5], [5.625, stack_13], [1.875, stack_17], [2.8125, stack_18], [1.875, stack_20], [5.625, stack_21], [22.5, stack_51])
-
-// stack(
-//   arrange([1, s2])
-//   // arrange([12, s1], [1, s2])
-// )
-
-// const test = voice([
-//   "<[3 0 3 1]>"
-// ], 4);
-// stack(test);
-
-
 
