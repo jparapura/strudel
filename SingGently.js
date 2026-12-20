@@ -1,4 +1,4 @@
-const OCTAVE = 12;
+const OCTAVE = 7;
 const KEY = "G:major";
 const SOUND = "piano";
 const BPM = 64;
