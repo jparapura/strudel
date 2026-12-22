@@ -3,11 +3,21 @@ const KEY = "G:major";
 const SOUND = "piano";
 const BPM = 64;
 
-const voice = (sections, signature, count, shift) =>
-  n(arrange(...sections.map((p) => [count, p ?? silence])).add(shift))
+const MUTES = {
+  soprano: true,
+  alto: false,
+  tenor: false,
+  bass: false,
+};
+
+const voice = (name, sections, signature, count, shift) => {
+  sections = MUTES[name] ? sections.map((s) => silence) : sections;
+
+  return n(arrange(...sections.map((p) => [count, p ?? silence])).add(shift))
     .cpm(BPM / signature)
     .scale(KEY)
     .sound(SOUND);
+}
 
 const metronome = (beats) => {
   const count = Math.max(1, beats);
@@ -20,10 +30,10 @@ const metronome = (beats) => {
   ).gain(0.8).cpm(BPM / beats);
 };
 
-const soprano = (sections, signature, count = 4) => voice(sections, signature, count, OCTAVE);
-const alto = (sections, signature, count = 4) => voice(sections, signature, count, OCTAVE);
-const tenor = (sections, signature, count = 4) => voice(sections, signature, count, 0);
-const bass = (sections, signature, count = 4) => voice(sections, signature, count, -OCTAVE);
+const soprano = (sections, signature, count = 4) => voice("soprano", sections, signature, count, OCTAVE);
+const alto = (sections, signature, count = 4) => voice("alto", sections, signature, count, OCTAVE);
+const tenor = (sections, signature, count = 4) => voice("tenor", sections, signature, count, 0);
+const bass = (sections, signature, count = 4) => voice("bass", sections, signature, count, -OCTAVE);
 
 const soprano_5 = soprano([
   "<[- 0 0] [0@2 0] [0 0 -] [0 0 -]>",
